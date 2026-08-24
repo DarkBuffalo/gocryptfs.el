@@ -268,5 +268,7 @@ Each vault is defined by:
         (gocryptfs-umount)
       (gocryptfs-mount))))
 
+(provide 'gocryptfs)
+
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;; gocryptfs.el ends here
