@@ -165,7 +165,7 @@ Each vault is defined by:
 
       (let ((proc
              (make-process
-              :name "emacs-gocryptfs-init"
+              :name (concat gocryptfs-process-name "-init")
               :buffer buffer
               :stderr buffer
               :command (list gocryptfs-mount-command "-init" cipher)
@@ -209,15 +209,15 @@ Each vault is defined by:
         (erase-buffer))
 
       (make-process
-       :name "emacs-gocryptfs"
+       :name gocryptfs-process-name
        :buffer buffer
        :stderr buffer
        :command (list gocryptfs-mount-command cipher mount)
        :noquery t)
 
-      (process-send-string "emacs-gocryptfs"
+      (process-send-string gocryptfs-process-name
                            (concat password "\n"))
-      (process-send-eof "emacs-gocryptfs")
+      (process-send-eof gocryptfs-process-name)
 
       (message "Mounting vault %s..." name))))
 
