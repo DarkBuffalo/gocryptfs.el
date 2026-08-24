@@ -27,9 +27,19 @@ filesystems.
 
 
 * Installation
+
+** Local repo
+1. Clone this repo
+#+begin_src bash
+git clone https://github.com/DarkBuffalo/gocryptfs.el.git
+#+end_src
+
+2. Add this to your config to load the package from local repo 
 #+begin_src elisp
-  (use-package gocryptfs
-    :straight (:local-repo "~/your folder/gocryptfs")
+(use-package gocryptfs
+    :vc (:url "file:///path/to/gocryptfs.el"
+         :rev :newest
+         :branch "main")
     :custom
     (gocryptfs-vaults
      '((:name "personal"
@@ -40,6 +50,22 @@ filesystems.
               :mount-dir "~/Pro"))))
 #+end_src
 
+** Remote repo
+Add this to your config to load the package from local repo 
+#+begin_src elisp
+(use-package gocryptfs
+    :vc (:url "https://github.com/DarkBuffalo/gocryptfs.el.git"
+         :rev :newest
+         :branch "main")
+    :custom
+    (gocryptfs-vaults
+     '((:name "personal"
+              :cipher-dir "~/.tomb"
+              :mount-dir "~/Perso")
+       (:name "pro"
+              :cipher-dir "~/.tomb2"
+              :mount-dir "~/Pro"))))
+#+end_src
 
 * Usage
 
